@@ -1,0 +1,95 @@
+### Collection de requetes HTTP (VS Code REST Client ou IntelliJ HTTP)
+### Base URL
+@base = http://localhost:3000
+
+###############################################
+# EVENEMENTS
+###############################################
+
+### 1) Creer un evenement (201)
+POST {{base}}/events
+Content-Type: application/json
+
+{
+  "title": "Concert de jazz au Megarama",
+  "description": "Une soiree jazz exceptionnelle",
+  "category": "concert",
+  "location": "Casablanca",
+  "startDate": "2026-06-01T20:00:00.000Z",
+  "endDate": "2026-06-01T23:00:00.000Z",
+  "ticketCategories": [
+    { "name": "Standard", "price": 150, "capacity": 200 },
+    { "name": "VIP", "price": 400, "capacity": 2 }
+  ]
+}
+
+### 2) DTO invalide -> 400 (title vide, pas de categories)
+POST {{base}}/events
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 3) Lister les evenements (pagination + filtres)
+GET {{base}}/events?category=concert&search=jazz&page=1&limit=10
+
+### 4) Consulter un evenement (remplace l'ID)
+GET {{base}}/events/REMPLACER_PAR_ID
+
+### 5) ID mal forme -> 400
+GET {{base}}/events/not-an-id
+
+### 6) ID inexistant -> 404
+GET {{base}}/events/665f1b2c3d4e5f6a7b8c9d0e
+
+### 7) Mise a jour partielle
+PATCH {{base}}/events/REMPLACER_PAR_ID
+Content-Type: application/json
+
+{
+  "location": "Rabat"
+}
+
+### 8) Supprimer
+DELETE {{base}}/events/REMPLACER_PAR_ID
+
+###############################################
+# RESERVATIONS
+###############################################
+
+### 9) Creer une reservation valide (201) - decremente le stock
+POST {{base}}/reservations
+Content-Type: application/json
+
+{
+  "eventId": "REMPLACER_PAR_ID",
+  "ticketCategoryName": "VIP",
+  "quantity": 2,
+  "customerName": "Amine Darkaoui",
+  "customerEmail": "amine@example.com"
+}
+
+### 10) Reservation refusee pour stock insuffisant (409)
+POST {{base}}/reservations
+Content-Type: application/json
+
+{
+  "eventId": "REMPLACER_PAR_ID",
+  "ticketCategoryName": "VIP",
+  "quantity": 999,
+  "customerName": "Amine Darkaoui",
+  "customerEmail": "amine@example.com"
+}
+
+### 11) Lister les reservations (filtres)
+GET {{base}}/reservations?status=CONFIRMED
+
+### 12) Detail d'une reservation
+GET {{base}}/reservations/REMPLACER_PAR_ID_RESA
+
+### 13) Annuler une reservation (restitue le stock)
+PATCH {{base}}/reservations/REMPLACER_PAR_ID_RESA/cancel
+
+### 14) Double annulation -> 409
+PATCH {{base}}/reservations/REMPLACER_PAR_ID_RESA/cancel
