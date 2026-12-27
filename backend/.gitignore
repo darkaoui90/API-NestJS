@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+
+# compiled output
+/dist
+/build
+
+# tests & coverage
+/coverage
+
+# env (ne jamais versionner les secrets)
+.env
+.env.local
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea
