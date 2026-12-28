@@ -37,6 +37,9 @@ GET {{base}}/events?category=concert&search=jazz&page=1&limit=10
 ### 4) Consulter un evenement (remplace l'ID)
 GET {{base}}/events/REMPLACER_PAR_ID
 
+### 4b) Statistiques d'un evenement (bonus)
+GET {{base}}/events/REMPLACER_PAR_ID/stats
+
 ### 5) ID mal forme -> 400
 GET {{base}}/events/not-an-id
 

@@ -46,6 +46,20 @@ Reponse :
 - **400** : id mal forme.
 - **404** : evenement inexistant.
 
+### GET /events/:id/stats
+Statistiques de vente (bonus) calculees sur le stock courant.
+```json
+{
+  "eventId": "665f...",
+  "title": "Concert de jazz",
+  "categories": [
+    { "name": "VIP", "price": 400, "capacity": 50, "remaining": 48, "sold": 2, "revenue": 800 }
+  ],
+  "totals": { "capacity": 250, "remaining": 248, "sold": 2, "revenue": 800, "occupancyRate": 0.8 }
+}
+```
+- **200** / **400** (id mal forme) / **404**.
+
 ### PATCH /events/:id
 Mise a jour partielle. Memes codes 200 / 400 / 404.
 

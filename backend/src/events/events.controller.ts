@@ -36,6 +36,12 @@ export class EventsController {
     return this.eventsService.findOne(id);
   }
 
+  // Statistiques de vente de l'evenement (bonus)
+  @Get(':id/stats')
+  getStats(@Param('id', ParseObjectIdPipe) id: string) {
+    return this.eventsService.getStats(id);
+  }
+
   @Patch(':id')
   update(
     @Param('id', ParseObjectIdPipe) id: string,
