@@ -111,6 +111,51 @@ export class EventsService {
     return event;
   }
 
+  /**
+   * Statistiques d'un evenement, calculees a partir du stock courant.
+   * sold = capacity - remaining ; revenue = sold * price (par categorie).
+   */
+  async getStats(id: string) {
+    const event = await this.findOne(id);
+
+    const categories = event.ticketCategories.map((tc) => {
+      const sold = tc.capacity - tc.remaining;
+      return {
+        name: tc.name,
+        price: tc.price,
+        capacity: tc.capacity,
+        remaining: tc.remaining,
+        sold,
+        revenue: sold * tc.price,
+      };
+    });
+
+    const totals = categories.reduce(
+      (acc, c) => {
+        acc.capacity += c.capacity;
+        acc.remaining += c.remaining;
+        acc.sold += c.sold;
+        acc.revenue += c.revenue;
+        return acc;
+      },
+      { capacity: 0, remaining: 0, sold: 0, revenue: 0 },
+    );
+
+    return {
+      eventId: event._id,
+      title: event.title,
+      categories,
+      totals: {
+        ...totals,
+        // taux d'occupation en % (evite la division par zero)
+        occupancyRate:
+          totals.capacity === 0
+            ? 0
+            : Math.round((totals.sold / totals.capacity) * 10000) / 100,
+      },
+    };
+  }
+
   async remove(id: string): Promise<{ deleted: boolean }> {
     const result = await this.eventModel.findByIdAndDelete(id).exec();
     if (!result) {

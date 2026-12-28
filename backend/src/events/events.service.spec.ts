@@ -85,4 +85,25 @@ describe('EventsService', () => {
       NotFoundException,
     );
   });
+
+  it('calcule les statistiques (vendus, revenu, taux d occupation)', async () => {
+    model.findById.mockReturnValue({
+      exec: () =>
+        Promise.resolve({
+          _id: 'e1',
+          title: 'Show',
+          ticketCategories: [
+            { name: 'VIP', price: 100, capacity: 10, remaining: 4 }, // 6 vendus -> 600
+            { name: 'Std', price: 50, capacity: 10, remaining: 10 }, // 0 vendu -> 0
+          ],
+        }),
+    });
+
+    const stats = await service.getStats('e1');
+
+    expect(stats.categories[0]).toMatchObject({ sold: 6, revenue: 600 });
+    expect(stats.totals.sold).toBe(6);
+    expect(stats.totals.revenue).toBe(600);
+    expect(stats.totals.occupancyRate).toBe(30); // 6 / 20 = 30%
+  });
 });
